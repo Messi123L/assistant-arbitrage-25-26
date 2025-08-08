@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار خبير قوانين كرة القدم</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #1f2937;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #374151;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .test-button {
+            background: #f59e0b;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #d97706;
+        }
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success { background: #10b981; }
+        .error { background: #ef4444; }
+        .warning { background: #f59e0b; }
+    </style>
+</head>
+<body>
+    <h1>اختبار خبير قوانين كرة القدم 2025/2026</h1>
+    
+    <div class="test-container">
+        <h2>اختبار الوظائف الأساسية</h2>
+        <button class="test-button" onclick="testFileStructure()">اختبار هيكل الملفات</button>
+        <button class="test-button" onclick="testJavaScript()">اختبار JavaScript</button>
+        <button class="test-button" onclick="testAPI()">اختبار API</button>
+        <button class="test-button" onclick="openMainApp()">فتح التطبيق الرئيسي</button>
+    </div>
+
+    <div id="test-results"></div>
+
+    <script>
+        function showResult(message, type = 'info') {
+            const results = document.getElementById('test-results');
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = message;
+            results.appendChild(div);
+        }
+
+        function testFileStructure() {
+            showResult('بدء اختبار هيكل الملفات...', 'warning');
+            
+            // Check if main files exist
+            const files = [
+                'assitat arbitre2026.html',
+                'script.js',
+                'style.css'
+            ];
+            
+            let allFilesExist = true;
+            
+            files.forEach(file => {
+                fetch(file)
+                    .then(response => {
+                        if (response.ok) {
+                            showResult(`✅ ${file} موجود`, 'success');
+                        } else {
+                            showResult(`❌ ${file} غير موجود`, 'error');
+                            allFilesExist = false;
+                        }
+                    })
+                    .catch(error => {
+                        showResult(`❌ خطأ في الوصول إلى ${file}: ${error.message}`, 'error');
+                        allFilesExist = false;
+                    });
+            });
+            
+            if (allFilesExist) {
+                showResult('🎉 جميع الملفات موجودة بنجاح!', 'success');
+            }
+        }
+
+        function testJavaScript() {
+            showResult('بدء اختبار JavaScript...', 'warning');
+            
+            try {
+                // Test basic JavaScript functionality
+                const testElement = document.createElement('div');
+                testElement.id = 'test-element';
+                document.body.appendChild(testElement);
+                
+                // Test if we can access DOM elements
+                const element = document.getElementById('test-element');
+                if (element) {
+                    showResult('✅ DOM manipulation يعمل', 'success');
+                } else {
+                    showResult('❌ DOM manipulation لا يعمل', 'error');
+                }
+                
+                // Clean up
+                document.body.removeChild(testElement);
+                
+                // Test modern JavaScript features
+                if (typeof fetch !== 'undefined') {
+                    showResult('✅ Fetch API متاح', 'success');
+                } else {
+                    showResult('❌ Fetch API غير متاح', 'error');
+                }
+                
+                if (typeof Promise !== 'undefined') {
+                    showResult('✅ Promises متاحة', 'success');
+                } else {
+                    showResult('❌ Promises غير متاحة', 'error');
+                }
+                
+                showResult('🎉 اختبار JavaScript مكتمل!', 'success');
+                
+            } catch (error) {
+                showResult(`❌ خطأ في اختبار JavaScript: ${error.message}`, 'error');
+            }
+        }
+
+        async function testAPI() {
+            showResult('بدء اختبار API...', 'warning');
+            
+            try {
+                const apiKey = "AIzaSyC_W5O-gpB7vHIMUfoDJ8e511tr6ZXw_Sg";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                const testPayload = {
+                    contents: [{
+                        role: "user",
+                        parts: [{ text: "مرحبا" }]
+                    }]
+                };
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testPayload)
+                });
+                
+                if (response.ok) {
+                    showResult('✅ API يعمل بشكل صحيح', 'success');
+                } else {
+                    showResult(`❌ خطأ في API: ${response.status} ${response.statusText}`, 'error');
+                }
+                
+            } catch (error) {
+                showResult(`❌ خطأ في اختبار API: ${error.message}`, 'error');
+            }
+        }
+
+        function openMainApp() {
+            showResult('فتح التطبيق الرئيسي...', 'warning');
+            window.open('assitat arbitre2026.html', '_blank');
+            showResult('✅ تم فتح التطبيق الرئيسي في نافذة جديدة', 'success');
+        }
+
+        // Auto-run basic tests on page load
+        window.onload = function() {
+            showResult('🚀 بدء الاختبارات التلقائية...', 'warning');
+            setTimeout(() => {
+                testFileStructure();
+            }, 1000);
+        };
+    </script>
+</body>
+</html> 
